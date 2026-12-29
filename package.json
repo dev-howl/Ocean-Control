@@ -1,0 +1,14 @@
+{
+  "name": "ocean-control",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node launch.mjs",
+    "demo": "node launch.mjs --demo",
+    "test": "node identity.test.mjs && node platform.test.mjs && node test.mjs"
+  }
+}
