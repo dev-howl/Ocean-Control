@@ -43,8 +43,8 @@ let gitProbes={};
 if(stat.isGit!==git&&process.platform==='win32'){
  const cleanEnv={...env};
  for(const name of Object.keys(cleanEnv))if(name.startsWith('GIT_'))delete cleanEnv[name];
- Object.assign(cleanEnv,{GIT_OPTIONAL_LOCKS:'0',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:devNull,GIT_TERMINAL_PROMPT:'0'});
- const gitBase=['--no-optional-locks','--literal-pathspecs','-c','core.fsmonitor=false','-c','core.untrackedCache=false','-c','core.hooksPath='+devNull,'-c','submodule.recurse=false','-c','diff.ignoreSubmodules=all'];
+ Object.assign(cleanEnv,{GIT_OPTIONAL_LOCKS:'0',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:os.devNull,GIT_TERMINAL_PROMPT:'0'});
+ const gitBase=['--no-optional-locks','--literal-pathspecs','-c','core.fsmonitor=false','-c','core.untrackedCache=false','-c','core.hooksPath='+os.devNull,'-c','submodule.recurse=false','-c','diff.ignoreSubmodules=all'];
  for(const [name,args] of [['top',[...gitBase,'rev-parse','--show-toplevel']],['bare',[...gitBase,'rev-parse','--is-bare-repository']],['config',[...gitBase,'config','--null','--name-only','--list']]]){
   try{gitProbes[name]=(await exec(gitExe,args,{cwd:project,env:cleanEnv})).stdout;}catch(e){gitProbes[name]=e.stderr||e.message;}
  }
