@@ -1,6 +1,6 @@
 // Cross-platform synthetic fixture: no actual provider account, files, tokens or calls.
 import assert from 'node:assert/strict';import fs from 'node:fs/promises';import os from 'node:os';import path from 'node:path';import {DatabaseSync} from 'node:sqlite';import {execFile} from 'node:child_process';import {promisify} from 'node:util';import crypto from 'node:crypto';import {fileURLToPath} from 'node:url';
-import {inside,pathKey,samePath,localAbsolute,locations,readOnlyRows,gitExe,workspaceKey} from './adapters/platform.mjs';import {resolveGroups} from './project_identity.mjs';
+import {inside,pathKey,samePath,localAbsolute,locations,readOnlyRows,gitExe,devNull,workspaceKey} from './adapters/platform.mjs';import {resolveGroups} from './project_identity.mjs';
 const exec=promisify(execFile), app=path.dirname(fileURLToPath(import.meta.url));
 assert(inside('C:\\Users\\Example','c:/users/example/Projects/Test','win32'));assert(!inside('C:\\Users\\Example','C:\\Users\\ExampleElse\\Project','win32'));assert(!inside('C:\\Users\\Example','D:\\Project','win32'));assert(!inside('C:\\Users\\Example','C:\\Users\\Example\\..\\Protected','win32'));assert(samePath('D:\\Games\\Test','d:/games/test','win32'));assert(!localAbsolute('\\\\server\\share\\game','win32'));assert(!localAbsolute('C:relative','win32'));assert(localAbsolute('D:\\My Games\\Demo','win32'));
 const win=locations('C:\\Users\\Fixture',{APPDATA:'C:\\Users\\Fixture\\AppData\\Roaming',LOCALAPPDATA:'C:\\Users\\Fixture\\AppData\\Local'},'win32');assert.equal(win.codexHome,'C:\\Users\\Fixture\\.codex');assert.equal(win.claudeHome,'C:\\Users\\Fixture\\.claude');assert(win.desktop.includes('C:\\Users\\Fixture\\AppData\\Roaming\\Claude\\claude-code-sessions'));assert.equal(locations('C:\\Users\\Fixture',{CODEX_HOME:'D:\\AI\\Codex'},'win32').codexHome,'D:\\AI\\Codex');
@@ -43,8 +43,8 @@ let gitProbes={};
 if(stat.isGit!==git&&process.platform==='win32'){
  const cleanEnv={...env};
  for(const name of Object.keys(cleanEnv))if(name.startsWith('GIT_'))delete cleanEnv[name];
- Object.assign(cleanEnv,{GIT_OPTIONAL_LOCKS:'0',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:os.devNull,GIT_TERMINAL_PROMPT:'0'});
- const gitBase=['--no-optional-locks','--literal-pathspecs','-c','core.fsmonitor=false','-c','core.untrackedCache=false','-c','core.hooksPath='+os.devNull,'-c','submodule.recurse=false','-c','diff.ignoreSubmodules=all'];
+ Object.assign(cleanEnv,{GIT_OPTIONAL_LOCKS:'0',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:devNull,GIT_TERMINAL_PROMPT:'0'});
+ const gitBase=['--no-optional-locks','--literal-pathspecs','-c','core.fsmonitor=false','-c','core.untrackedCache=false','-c','core.hooksPath='+devNull,'-c','submodule.recurse=false','-c','diff.ignoreSubmodules=all'];
  for(const [name,args] of [['top',[...gitBase,'rev-parse','--show-toplevel']],['bare',[...gitBase,'rev-parse','--is-bare-repository']],['config',[...gitBase,'config','--null','--name-only','--list']]]){
   try{gitProbes[name]=(await exec(gitExe,args,{cwd:project,env:cleanEnv})).stdout;}catch(e){gitProbes[name]=e.stderr||e.message;}
  }

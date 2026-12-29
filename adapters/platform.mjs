@@ -1,6 +1,6 @@
 /* Portable, read-only native metadata helpers. No CLI sqlite3/grep, no network. */
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {DatabaseSync} from 'node:sqlite';
-export const isWindows=process.platform==='win32';export const gitExe=isWindows?'git.exe':'git';export const devNull=os.devNull;
+export const isWindows=process.platform==='win32';export const gitExe=isWindows?'git.exe':'git';export const devNull=isWindows?'NUL':os.devNull;
 export const pathKey=(p,platform=process.platform)=>platform==='win32'?path.win32.normalize(p).toLowerCase():path.posix.normalize(p);
 export const samePath=(a,b,platform=process.platform)=>pathKey(a,platform)===pathKey(b,platform);
 export function inside(root,target,platform=process.platform){const pp=platform==='win32'?path.win32:path.posix;const rel=pp.relative(pathKey(root,platform),pathKey(target,platform));return !!rel&&rel!=='..'&&!rel.startsWith('..'+pp.sep)&&!pp.isAbsolute(rel);}
