@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';import {eventMeta,deriveLifecycle,collectGroupedCodexIds} from './adapters/codex_lifecycle.mjs';
+const now=Date.now(),e=(kind,at)=>({kind,at});
+assert.equal(deriveLifecycle([e('start',now-800000),e('activity',now-5000)],now).status,'Working');
+assert.equal(deriveLifecycle([e('activity',now-1000)],now).status,'Working');
+assert.equal(deriveLifecycle([e('activity',now-301000)],now).status,'Unconfirmed');
+assert.equal(deriveLifecycle([e('start',now-100000),e('activity',now-15000),e('complete',now-1000)],now).status,'Completed');
+assert.equal(deriveLifecycle([e('start',now-10000),e('interrupt',now-1000)],now).status,'Interrupted');
+assert.equal(deriveLifecycle([e('complete',now-1000),e('activity',now+25000)],now).status,'Completed');
+assert.equal(eventMeta(JSON.stringify({type:'event_msg',timestamp:new Date(now).toISOString(),payload:{type:'token_count',secret:'should not count'}})),null);
+const output=eventMeta(JSON.stringify({type:'response_item',timestamp:new Date(now).toISOString(),payload:{type:'custom_tool_call_output',output:'PRIVATE'}}));assert.deepEqual(output,e('activity',now));assert(!JSON.stringify(output).includes('PRIVATE'));
+const a='codex:11111111-1111-1111-1111-111111111111',b='codex:22222222-2222-2222-2222-222222222222',c='codex:33333333-3333-3333-3333-333333333333',d='codex:44444444-4444-4444-4444-444444444444';
+const groups=new Map([['p',[{id:a,reason:'Explicit project link'},{id:b,reason:'Approved project'},{id:c,reason:'Same folder · automatic dashboard match'}]]]);
+assert.deepEqual(collectGroupedCodexIds(groups,new Map([[a,{workers:[{id:d}]}],[b,{}],[c,{}]])),[a,d,b,c]);
+console.log('PASS: approved, explicit and automatic Codex links; positive fresh tool events; stale, complete and interrupt precedence; no private data emitted.');

@@ -1,13 +1,12 @@
-# Private local dashboard data
 .local-data/
 local-config.json
+desktop-connection.json
+node_modules/
+Share/
 *.log
 .env
 .env.*
-node_modules/
 .DS_Store
-__pycache__/
-Share/
 *.zip
 *.dmg
-*.tar.gz
+__pycache__/

@@ -6,7 +6,7 @@ A local-first dashboard for people building with Claude Code, Codex and multiple
 
 ![Ocean Control project overview](docs/media/overview.png)
 
-> Early source preview (v0.8.0). The screenshots contain entirely fictional project data. Native agent records are read-only; the demo never connects to your agents.
+> Desktop source preview (v0.9.1; updated dashboard core). The screenshots contain entirely fictional project data. Native agent records are read-only; the demo never connects to your agents.
 
 ## What you can do
 
@@ -24,12 +24,28 @@ A local-first dashboard for people building with Claude Code, Codex and multiple
 
 ![Project details](docs/media/project.png)
 
-## Downloads (preview)
+## Native desktop preview (v0.9)
 
-- **macOS:** [Universal DMG for Apple Silicon and Intel](https://github.com/dev-howl/Ocean-Control/releases/download/v0.8.0/Ocean-Control-0.8-macOS-Universal.dmg)
-- **Windows:** [x64 ZIP](https://github.com/dev-howl/Ocean-Control/releases/download/v0.8.0/Ocean-Control-0.8-Windows-x64.zip) · [ARM64 ZIP](https://github.com/dev-howl/Ocean-Control/releases/download/v0.8.0/Ocean-Control-0.8-Windows-arm64.zip)
+Ocean Control opens in its own application window, not a browser tab. It uses the same local-only dashboard and native project records as the web UI.
 
-These preview packages include Node.js and do not need a separate Node/npm installation. Windows packages are not yet validated on Windows devices. The macOS app is ad-hoc signed, not notarized by Apple; platform security warnings should not be ignored.
+- Standalone Mac and Windows application with the Node.js runtime bundled.
+- Native tray/menu bar, close-to-tray, explicit Quit.
+- Desktop notifications for new reported blockers, unconfirmed updates and decisions. No repetitive alerts for unchanged states; lock-screen text contains counts only.
+- Start at login is optional, disabled by default (packaged Mac/Windows).
+- Existing local dashboard is reused when running on its normal port; otherwise the application starts its own local monitor. It does not stop a monitor owned by another process.
+- Renderer sandbox, context isolation, no Node integration or arbitrary navigation, and requests restricted to the local dashboard.
+
+**Windows device validation and Intel Mac hardware validation are pending.** Apple Silicon native app and universal app demo smoke tests passed. The Windows ZIPs are unsigned preview builds; the Mac app is ad-hoc signed, not notarized. Do not ignore platform security warnings.
+
+For the desktop developer workflow and package layout, see [Desktop setup](docs/desktop-setup.md).
+
+## Downloads (v0.9.1 preview)
+
+- **macOS (Apple Silicon + Intel):** [Universal DMG](https://github.com/dev-howl/Ocean-Control/releases/download/v0.9.1/Ocean-Control-Desktop-0.9.1-macOS-Universal.dmg)
+- **Windows:** [x64 ZIP](https://github.com/dev-howl/Ocean-Control/releases/download/v0.9.1/Ocean-Control-Desktop-0.9.1-Windows-x64.zip) · [ARM64 ZIP](https://github.com/dev-howl/Ocean-Control/releases/download/v0.9.1/Ocean-Control-Desktop-0.9.1-Windows-arm64.zip)
+- [SHA-256 checksums](https://github.com/dev-howl/Ocean-Control/releases/download/v0.9.1/SHA256SUMS.txt)
+
+These are preview builds: the macOS app is ad-hoc signed and not notarized, Windows packages are unsigned, and Windows device validation is pending. Do not bypass platform security warnings.
 
 ## Quick start
 
@@ -78,7 +94,7 @@ For full setup, configuration, privacy boundaries and adapter extensibility, rea
 
 ## Platform support
 
-The source is designed for macOS, Windows and Linux. It uses platform-native paths and read-only SQLite access; a cross-platform CI workflow is included. macOS Apple Silicon portable execution was tested. Actual Windows and Linux device validation, Intel Mac hardware testing and public macOS notarization are still pending. The preview downloads above are not production-signed installers.
+The source is designed for macOS, Windows and Linux. It uses platform-native paths and read-only SQLite access; a cross-platform CI workflow is included. macOS Apple Silicon portable execution was tested. Actual Windows and Linux device validation, Intel Mac hardware testing and public macOS notarization are still pending. The v0.9.1 desktop packages are preview builds and must be validated on the target operating system before a production release.
 
 ## Developer tests
 

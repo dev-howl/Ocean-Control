@@ -1,6 +1,6 @@
 {
   "name": "ocean-control",
-  "version": "0.8.0",
+  "version": "0.9.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,6 +9,16 @@
   "scripts": {
     "start": "node launch.mjs",
     "demo": "node launch.mjs --demo",
-    "test": "node identity.test.mjs && node platform.test.mjs && node test.mjs"
+    "test": "node identity.test.mjs && node lifecycle.test.mjs && node platform.test.mjs && node test.mjs",
+    "desktop": "electron .",
+    "desktop:demo": "electron . --demo",
+    "test:desktop": "node desktop/desktop.test.cjs"
+  },
+  "description": "Local-first AI project mission control desktop app",
+  "author": "Howl Dev",
+  "main": "desktop/main.cjs",
+  "devDependencies": {
+    "electron": "45.8.2",
+    "@electron/packager": "20.3.1"
   }
 }

@@ -1,7 +1,14 @@
-// Read only event type + timestamp for roots that the dashboard already matched to
-// the same approved project, and their scanner-validated children. No tool/prompt output.
-import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import {locations,codexDB,readOnlyRows,safeExistingFile} from './platform.mjs';
-const ids=process.argv.slice(2).filter(s=>/^codex:[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(s)).slice(0,200);const home=os.homedir(), base=locations(home).codexHome,db=codexDB(base);const result={};
-function lifecycle(filename){let fd;try{const abs=path.resolve(filename);if(!(safeExistingFile(abs,path.join(base,'sessions'))||safeExistingFile(abs,path.join(base,'archived_sessions'))))return null;const st=fs.lstatSync(abs);fd=fs.openSync(abs,'r');const n=Math.min(st.size,1024*1024),b=Buffer.alloc(n);const count=fs.readSync(fd,b,0,n,st.size-n);let last;for(const line of b.subarray(0,count).toString('utf8').split(/\r?\n/)){if(!line.includes('"event_msg"')||!/(task_started|task_complete|turn_aborted|turn_started|turn_completed|task_aborted|turn_interrupted)/.test(line))continue;try{const r=JSON.parse(line),kind=r.payload?.type;if(r.type!=='event_msg'||!['task_started','task_complete','turn_aborted','turn_started','turn_completed','task_aborted','turn_interrupted'].includes(kind))continue;const at=Date.parse(r.timestamp||'');if(at)last={kind,at};}catch{}}if(!last)return null;return {status:/complete/.test(last.kind)?'Completed':/abort|interrupt/.test(last.kind)?'Interrupted':Date.now()-last.at<300000?'Working':'Unconfirmed',updated:last.at,source:'Codex recorded lifecycle · matched workspace'};}catch{return null;}finally{if(fd!==undefined)fs.closeSync(fd);}}
-if(ids.length)try{const rows=readOnlyRows(db,`SELECT id,rollout_path,thread_source,archived FROM threads WHERE id IN (${ids.map(x=>"'"+x.slice(6)+"'").join(',')})`,512*1024);for(const t of rows){if(t.thread_source==='guardian_review'||t.archived)continue;const state=lifecycle(t.rollout_path);if(state)result['codex:'+t.id]=state;}}catch{}
+// Read only approved/linked/strong-match roots and scanner-validated children.
+import path from 'node:path';import os from 'node:os';
+import {locations,codexDB,readOnlyRows,safeExistingFile} from './platform.mjs';
+import {readLifecycle,validCodexId} from './codex_lifecycle.mjs';
+const ids=[...new Set(process.argv.slice(2).filter(validCodexId))].slice(0,200),base=locations(os.homedir()).codexHome,db=codexDB(base),result={};
+if(ids.length)try{
+ const cols=new Set(readOnlyRows(db,'PRAGMA table_info(threads)',512*1024).map(x=>x.name));
+ const rows=readOnlyRows(db,`SELECT id,rollout_path,${cols.has('thread_source')?'thread_source':"'' AS thread_source"},${cols.has('archived')?'archived':'0 AS archived'} FROM threads WHERE id IN (${ids.map(x=>"'"+x.slice(6)+"'").join(',')})`,512*1024);
+ for(const t of rows){if(t.thread_source==='guardian_review'||t.archived||typeof t.rollout_path!=='string')continue;
+  const f=path.resolve(t.rollout_path);if(!(safeExistingFile(f,path.join(base,'sessions'))||safeExistingFile(f,path.join(base,'archived_sessions'))))continue;
+  const state=readLifecycle(f);if(state)result['codex:'+t.id]=state;
+ }
+}catch{}
 console.log(JSON.stringify(result));

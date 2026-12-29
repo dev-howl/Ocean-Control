@@ -1,0 +1,40 @@
+name: Desktop integration
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:desktop
+      - name: Native Windows demo smoke
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:OCEAN_DESKTOP_NODE = (Get-Command node).Source
+          $env:OCEAN_DESKTOP_TEST_OUT = Join-Path $env:RUNNER_TEMP 'ocean-desktop.json'
+          npm run desktop:demo -- --self-test
+          Get-Content $env:OCEAN_DESKTOP_TEST_OUT
+      - name: Native macOS demo smoke
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          export OCEAN_DESKTOP_NODE="$(command -v node)"
+          export OCEAN_DESKTOP_TEST_OUT="$RUNNER_TEMP/ocean-desktop.json"
+          npm run desktop:demo -- --self-test
+          cat "$OCEAN_DESKTOP_TEST_OUT"
+      - name: Save synthetic test result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-smoke-${{ matrix.os }}
+          path: ${{ runner.temp }}/ocean-desktop.json*
+          if-no-files-found: warn
