@@ -88,5 +88,3 @@ The tests use isolated synthetic provider records, file paths and API data. No p
 - Expand evidence review, project timelines and optional provider API adapters.
 
 Built by **Howl Dev**.
-
-For release news, development updates and new tools, follow [@SaintLukeAI](https://x.com/SaintLukeAI).
