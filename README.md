@@ -4,7 +4,7 @@
 
 A local-first dashboard for people building with Claude Code, Codex and multiple AI agents. Stop searching through dozens of conversations. See your projects, related agent activity, blockers, decisions, tasks and evidence in a single workspace.
 
-![Ocean Control project overview](docs/media/overview.png)
+![Ocean Control project overview](docs/assets/overview-en.png)
 
 > Desktop source preview (v0.9.1; updated dashboard core). The screenshots contain entirely fictional project data. Native agent records are read-only; the demo never connects to your agents.
 
@@ -20,9 +20,9 @@ A local-first dashboard for people building with Claude Code, Codex and multiple
 
 ## Preview
 
-[Watch the 20-second English preview](docs/media/Ocean-Control-Preview-EN.mp4)
+Try the [interactive demo](https://dev-howl.github.io/Ocean-Control/demo/) with fictional sample data.
 
-![Project details](docs/media/project.png)
+![Project details](docs/assets/project-en.png)
 
 ## Native desktop preview (v0.9)
 
@@ -37,7 +37,7 @@ Ocean Control opens in its own application window, not a browser tab. It uses th
 
 **Windows device validation and Intel Mac hardware validation are pending.** Apple Silicon native app and universal app demo smoke tests passed. The Windows ZIPs are unsigned preview builds; the Mac app is ad-hoc signed, not notarized. Do not ignore platform security warnings.
 
-For the desktop developer workflow and package layout, see [Desktop setup](docs/desktop-setup.md).
+Visit the [Ocean Control project page](https://dev-howl.github.io/Ocean-Control/) for the interactive demo and downloads.
 
 ## Downloads (v0.9.1 preview)
 
@@ -67,7 +67,7 @@ Requirements: Node.js **22.13 or newer** (Node 24 LTS recommended), and Git if y
 
 5. Open **http://127.0.0.1:17866/**. Keep the terminal running. Use Mission Desk to admit new projects and link conversations to an existing project.
 
-Windows: double-click `Launch Ocean Control.cmd`. macOS: double-click `Launch Ocean Control.command` if you have Node installed. Linux: run `sh launch.sh`. See [Windows setup](docs/windows-setup.md).
+Windows: double-click `Launch Ocean Control.cmd`. macOS: double-click `Launch Ocean Control.command` if you have Node installed. Linux: run `sh launch.sh`.
 
 ## How it works
 
@@ -81,7 +81,7 @@ The Node server binds to loopback and reads supported local Codex / Claude metad
 | Local ledger | Store your own project objectives, tasks, approvals and notes |
 | Dashboard | Present the information clearly with 30-second refresh |
 
-For full setup, configuration, privacy boundaries and adapter extensibility, read [Architecture and usage](docs/architecture-and-usage.md).
+For the interactive demo and platform downloads, see the [project page](https://dev-howl.github.io/Ocean-Control/).
 
 ## Privacy and limitations
 
