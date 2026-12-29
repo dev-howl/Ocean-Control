@@ -1,5 +1,9 @@
 # Windows setup
 
+## Preview download
+
+Download the [Windows x64 ZIP](https://github.com/dev-howl/Ocean-Control/releases/download/v0.8.0/Ocean-Control-0.8-Windows-x64.zip) or [Windows ARM64 ZIP](https://github.com/dev-howl/Ocean-Control/releases/download/v0.8.0/Ocean-Control-0.8-Windows-arm64.zip) from the official release. Extract the entire ZIP to a regular folder, then double-click `Start Ocean Control.cmd`; use `Try Demo.cmd` to open fictional data. The packages include Node.js. These are unsigned preview builds and have not yet been validated on Windows devices; do not ignore Windows security warnings.
+
 ## First run
 
 1. Install Node.js 22.13 or newer from [nodejs.org](https://nodejs.org/en/download). Node must be on PATH.
@@ -9,7 +13,7 @@
 5. The real dashboard uses http://127.0.0.1:17866/; demo-only uses http://127.0.0.1:17868/?demo=1.
 6. Keep the console window open to continue local monitoring. Ctrl+C stops it.
 
-The portable Windows x64/ARM64 builds include Node.js and are prepared for device testing, but are not yet a validated public binary release.
+The source launcher below still requires Node.js 22.13 or newer.
 
 ## Local data discovery
 

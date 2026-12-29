@@ -24,6 +24,13 @@ A local-first dashboard for people building with Claude Code, Codex and multiple
 
 ![Project details](docs/media/project.png)
 
+## Downloads (preview)
+
+- **macOS:** [Universal DMG for Apple Silicon and Intel](https://github.com/dev-howl/Ocean-Control/releases/download/v0.8.0/Ocean-Control-0.8-macOS-Universal.dmg)
+- **Windows:** [x64 ZIP](https://github.com/dev-howl/Ocean-Control/releases/download/v0.8.0/Ocean-Control-0.8-Windows-x64.zip) · [ARM64 ZIP](https://github.com/dev-howl/Ocean-Control/releases/download/v0.8.0/Ocean-Control-0.8-Windows-arm64.zip)
+
+These preview packages include Node.js and do not need a separate Node/npm installation. Windows packages are not yet validated on Windows devices. The macOS app is ad-hoc signed, not notarized by Apple; platform security warnings should not be ignored.
+
 ## Quick start
 
 Requirements: Node.js **22.13 or newer** (Node 24 LTS recommended), and Git if you want Git status inspection. No separate npm dependency installation is required.
@@ -71,7 +78,7 @@ For full setup, configuration, privacy boundaries and adapter extensibility, rea
 
 ## Platform support
 
-The source is designed for macOS, Windows and Linux. It uses platform-native paths and read-only SQLite access; a cross-platform CI workflow is included. macOS Apple Silicon portable execution was tested. Actual Windows and Linux device validation, Intel Mac hardware testing and public macOS notarization are still pending. Native installers are **not yet publicly released**.
+The source is designed for macOS, Windows and Linux. It uses platform-native paths and read-only SQLite access; a cross-platform CI workflow is included. macOS Apple Silicon portable execution was tested. Actual Windows and Linux device validation, Intel Mac hardware testing and public macOS notarization are still pending. The preview downloads above are not production-signed installers.
 
 ## Developer tests
 

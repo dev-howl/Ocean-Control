@@ -26,7 +26,7 @@ for arch,name in ARCHIVES.items():
     with target.open('wb') as o:shutil.copyfileobj(f,o)
   binary.chmod(0o755)
  assert license.stat().st_size>10000;print('Extracted',arch,binary.stat().st_size)
-FILES=['server.mjs','demo.mjs','project_identity.mjs','portable-launch.mjs','launch.mjs','README.md','WINDOWS-KURULUM.md','package.json'];FILES.extend(str(x.relative_to(SRC)) for folder in ['public','adapters'] for x in (SRC/folder).glob('*') if x.is_file())
+FILES=['server.mjs','demo.mjs','project_identity.mjs','portable-launch.mjs','launch.mjs','README.md','package.json'];FILES.extend(str(x.relative_to(SRC)) for folder in ['public','adapters'] for x in (SRC/folder).glob('*') if x.is_file())
 def app_src(target):
  for name in FILES:
   f=SRC/name
